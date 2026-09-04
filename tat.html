@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TAT</title>
+        <style>
+        body{
+
+            font-family:Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+        #content{
+            max-width: 65%;
+        }
+        #bottom{
+            position: fixed;
+            bottom: 20px;
+            display: flex;
+            flex-direction: row;
+            width: 95%;
+            padding: 10px;
+            justify-content: space-between;
+        }
+        h1{
+            font-size: 70px;
+        }
+        button{
+            padding: 7px 30px;
+            border-color: white;
+            color: white;
+            font-size: large;
+            font-weight: bold;
+            border-radius: 5px 20px;
+            background-color: cadetblue;
+        }
+        p{
+            font-size: 20px;
+        }
+        #img{
+            /*display: none;*/
+        }
+        @media screen and (max-width: 700px) {
+            #content{
+                max-width: 98%;
+            }
+            h1{
+                font-size: 25px;
+            }
+            p{
+                font-size: 12px;
+            }
+        }
+    </style>
+    </head>
+    <body>
+        <center>
+            <div id="content">
+
+                <h1>INSTRUCTION FOR TAT</h1><br>
+                <p>THIS IS A TEST OF IMAGINATION. IN THIS TEST YOU ARE FREE TO
+                    GIVE
+                    YOUR RESPONSES, WHICH ARE LIKELY TO BE DIFFERENT FROM ONE
+                    PERSON
+                    TO OTHER. IN THIS TEST, YOU WILL BE SHOWN A NUMBER OF
+                    PICTURES
+                    ONE AFTER THE OTHER. WHAT YOU ARE REQUIRED TO DO IS TO WRITE
+                    A
+                    STORY AROUND THE CHARACTERS AND THE SITUATION SHOWN IN THE
+                    PICTURE. YOU WILL WRITE IN EACH STORY WHAT LED TO THE
+                    SITUATION
+                    IN THE PICTURE; WHAT IS GOING ON AND WHAT THE OUTCOME WILL
+                    BE.
+                    YOU WILL DESCRIBE THE FEELINGS, THOUGHTS AND ACTION OF THE
+                    CHARACTERS IN EACH STORY. PUT DOWN YOUR THOUGHTS FREELY AS
+                    THEY
+                    COME TO YOUR MIND WITHOUT ANY REGARD FOR THE BEAUTY OF
+                    EXPRESSION. REMEMBER THAT YOU ARE NOT REQUIRED TO DESCRIBE
+                    THE
+                    PICTURE BUT TO WRITE A STORY AROUND THE PICTURE. EACH
+                    PICTURE
+                    WILL BE SHOWN TO YOU FOR 30 SECONDS AND YOU WILL BE GIVEN 4
+                    MINUTES TO WRITE THE STORY. WRITE ABOUT 100 WORD FOR EACH
+                    STORY.
+                    YOU WILL BE SHOWN A TOTAL OF 11 PICTURES AND ONE BLANK SLIDE
+                    FOR
+                    WRITING STORIES. THE 12TH SLIDE WILL BE A BLANK SLIDE, IN
+                    WHICH
+                    YOU WILL BE FREE TO IMAGINE A PICTURE OF YOUR OWN CHOICE AND
+                    THEN YOU WILL HAVE TO WRITE A STORY AROUND THE PICTURE.</p>
+
+                <span style="padding: 20px;"></span>
+
+            </div>
+            <div id="bottom">
+                <audio src="Audio/tat-instructions.mp3"
+                    controls></audio>
+                <button onclick="start()">Next</button>
+            </div>
+
+            <div id="img">
+                <img
+                    src="https://media.istockphoto.com/id/1302436594/video/loading-circle-icon-animation-on-white-background-4k-video-loopable-preloader.jpg?s=640x640&k=20&c=JQzv8UsXNfUnqQSULYW8B858UOM2O5CoXRgG9a0hRFk="
+                    alt width="500px" height="500px" id="myImg">
+            </div>
+
+            <div id="end" style="display: none;">
+                    <h1>Test Is Over</h1>
+                    
+            </div>
+        </center>
+
+        <audio id="audioPlayer" src="Audio/playSound.mp3"></audio>
+    </body>
+    <script src="imageloading.js"></script>
+    <script>
+        function pickNumbers(min, max, count) {
+          const pool = [];
+          for (let i = min; i <= max; i++) pool.push(i);
+
+          // Fisher–Yates shuffle
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          return pool.slice(0, count).sort((a, b) => a - b);
+        }
+
+        var picked = pickNumbers(1, 104, 11);
+        picked.push("00");  
+        console.log(picked);
+        // e.g. [3, 17, 22, 41, 55, 63, 71, 80, 89, 97, 101]
+
+    </script>
+    <script>
+        const imgElement = document.getElementById("myImg");
+        const audioPlayer = document.getElementById("audioPlayer");
+
+
+        function imgChange(filename){
+            // Set the src attribute dynamically
+            imgElement.src = "images/TAT/"+filename+".png";
+            audioPlayer.play();
+
+            // Optional: Change it later
+            setTimeout(() => {
+            imgElement.src = "https://wallpapers.com/images/hd/pure-black-color-background-1w91gtcbpeq412pg.jpg";
+            }, 2000);
+        }
+        function start(){
+            alert("Ladies and Gentlemen, picture will be shown to you, and screen will get black for 4 minutes. You have to write a stroy during that time.")
+
+            document.getElementById("content").style.display = "none";
+            document.getElementById("bottom").style.display = "none";
+            document.getElementById("img").style.display = "block";
+            document.body.style.backgroundColor = "black";
+            
+            
+            let i = 1;
+            //first image
+            imgChange(picked[0]);
+
+            
+            const interval = setInterval(() => {
+              imgChange(picked[i]);
+              console.log(i);
+              i++;
+              if (i >= 12) {
+                document.body.style.backgroundColor = "white";
+                document.getElementById('end').style.display = "block";
+                document.getElementById("img").style.display = "none";
+            
+                clearInterval(interval);
+                
+              }
+            }, 5000);
+
+
+        }
+    </script>
+</html>
+
+
