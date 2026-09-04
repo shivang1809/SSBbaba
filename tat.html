@@ -40,6 +40,9 @@
         #img{
             display: none;
         }
+        #myImg{
+            width: 550px;
+        }
         @media screen and (max-width: 700px) {
             #content{
                 max-width: 98%;
@@ -49,6 +52,9 @@
             }
             p{
                 font-size: 12px;
+            }
+            #myImg{
+                width: 98%;
             }
         }
     </style>
@@ -101,7 +107,7 @@
             <div id="img">
                 <img
                     src="https://media.istockphoto.com/id/1302436594/video/loading-circle-icon-animation-on-white-background-4k-video-loopable-preloader.jpg?s=640x640&k=20&c=JQzv8UsXNfUnqQSULYW8B858UOM2O5CoXRgG9a0hRFk="
-                    alt width="500px" height="500px" id="myImg">
+                    alt="Unable to load image" id="myImg">
             </div>
 
             <div id="end" style="display: none;">
@@ -193,7 +199,7 @@
         
             setTimeout(() => {
                 imgElement.src = "https://wallpapers.com/images/hd/pure-black-color-background-1w91gtcbpeq412pg.jpg";
-            }, 30000);
+            }, 2000);
         }
 
         function start(){
@@ -222,7 +228,7 @@
                 clearInterval(interval);
                 
               }
-            }, 270000);
+            }, 5000);
 
 
         }
