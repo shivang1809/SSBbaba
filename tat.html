@@ -130,6 +130,37 @@
         picked.push("00");  
         console.log(picked);
         // e.g. [3, 17, 22, 41, 55, 63, 71, 80, 89, 97, 101]
+        var preloadedImages = {};
+
+        function preloadImage(num) {
+            return new Promise((resolve) => {
+                if (preloadedImages[num]) { resolve(); return; }
+                const img = new Image();
+                img.onload = () => { preloadedImages[num] = img; resolve(); };
+                img.onerror = () => { resolve(); };   // resolve anyway, retry later
+                img.src = "images/TAT/" + num + ".png";
+            });
+        }
+
+        async function preloadAll() {
+            // First pass — sequential
+            for (let i = 0; i < picked.length; i++) {
+                await preloadImage(picked[i]);
+            }
+            // Retry failed ones up to 5 times
+            for (let attempt = 0; attempt < 5; attempt++) {
+                const failed = picked.filter(n => !preloadedImages[n]);
+                if (failed.length === 0) break;
+                for (const num of failed) {
+                    delete preloadedImages[num];
+                    await preloadImage(num);
+                }
+            }
+        }
+
+        // Kick off preloading immediately while instructions are on screen
+        preloadAll();
+
 
     </script>
     <script>
@@ -137,16 +168,34 @@
         const audioPlayer = document.getElementById("audioPlayer");
 
 
-        function imgChange(filename){
-            // Set the src attribute dynamically
-            imgElement.src = "images/TAT/"+filename+".png";
+        function imgChange(filename) {
+            const imgElement = document.getElementById("myImg");
+            const audioPlayer = document.getElementById("audioPlayer");
+                
+            if (preloadedImages[filename]) {
+                imgElement.src = preloadedImages[filename].src;
+            } else {
+                // Not loaded yet — set src directly and retry in background
+                imgElement.src = "images/TAT/" + filename + ".png";
+                (async () => {
+                    while (!preloadedImages[filename]) {
+                        delete preloadedImages[filename];
+                        await preloadImage(filename);
+                        if (!preloadedImages[filename]) {
+                            await new Promise(r => setTimeout(r, 2000));
+                        }
+                    }
+                    imgElement.src = preloadedImages[filename].src;
+                })();
+            }
+        
             audioPlayer.play();
-
-            // Optional: Change it later
+        
             setTimeout(() => {
-            imgElement.src = "https://wallpapers.com/images/hd/pure-black-color-background-1w91gtcbpeq412pg.jpg";
+                imgElement.src = "https://wallpapers.com/images/hd/pure-black-color-background-1w91gtcbpeq412pg.jpg";
             }, 2000);
         }
+
         function start(){
             alert("Ladies and Gentlemen, picture will be shown to you, and screen will get black for 4 minutes. You have to write a stroy during that time.")
 
