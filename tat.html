@@ -189,7 +189,7 @@
                         delete preloadedImages[filename];
                         await preloadImage(filename);
                         if (!preloadedImages[filename]) {
-                            await new Promise(r => setTimeout(r, 30000));
+                            await new Promise(r => setTimeout(r, 2000));
                         }
                     }
                     imgElement.src = preloadedImages[filename].src;
@@ -200,7 +200,7 @@
         
             setTimeout(() => {
                 imgElement.src = "https://wallpapers.com/images/hd/pure-black-color-background-1w91gtcbpeq412pg.jpg";
-            }, 2000);
+            }, 30000);
         }
 
         function start(){
