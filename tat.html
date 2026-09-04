@@ -42,6 +42,7 @@
         }
         #myImg{
             width: 550px;
+            margin-top: 30px;
         }
         @media screen and (max-width: 700px) {
             #content{
@@ -188,7 +189,7 @@
                         delete preloadedImages[filename];
                         await preloadImage(filename);
                         if (!preloadedImages[filename]) {
-                            await new Promise(r => setTimeout(r, 2000));
+                            await new Promise(r => setTimeout(r, 30000));
                         }
                     }
                     imgElement.src = preloadedImages[filename].src;
@@ -228,7 +229,7 @@
                 clearInterval(interval);
                 
               }
-            }, 5000);
+            }, 270000);
 
 
         }
