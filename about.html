@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO META TAGS -->
+    <title>About SSBbaba — Free SSB Psychology Test Practice Platform</title>
+    <meta name="description" content="Learn about SSBbaba, a free online platform for SSB psychology test preparation. Practice TAT and WAT tests with authentic timing for NDA, CDS, AFCAT and SSB interviews.">
+    <meta name="keywords" content="about SSBbaba, SSB practice platform, free SSB preparation, TAT WAT practice online">
+    <meta name="author" content="SSBbaba">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ssbbaba.vercel.app/about.html">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ssbbaba.vercel.app/about.html">
+    <meta property="og:title" content="About SSBbaba — Free SSB Psychology Test Practice Platform">
+    <meta property="og:description" content="Learn about SSBbaba, a free online platform for SSB psychology test preparation.">
+    <meta property="og:site_name" content="SSBbaba">
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="About SSBbaba — Free SSB Psychology Test Practice Platform">
+    <meta name="twitter:description" content="Learn about SSBbaba, a free online platform for SSB psychology test preparation.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Rajdhani';
+            src: url('https://fonts.gstatic.com/s/rajdhani/v15/LDIxapCSOBg7S-QT7p4HM-pCWA.woff2') format('woff2');
+            font-weight: 700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                linear-gradient(135deg, rgba(20, 30, 15, 0.92) 0%, rgba(30, 45, 20, 0.88) 100%),
+                url('https://images.unsplash.com/photo-1542621334-a254cf47733d?w=1920&q=80') center/cover fixed no-repeat;
+            min-height: 100vh;
+            color: #e8e8d0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 50px;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid #4a5d23;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: #4a5d23;
+            border: 2px solid #8a9a5b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #e8e8d0;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #e8e8d0;
+            letter-spacing: 2px;
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+        }
+
+        .logo-text span {
+            color: #8a9a5b;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: #c4c4a0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: #e8e8d0;
+            border-bottom: 1px solid #8a9a5b;
+            padding-bottom: 3px;
+        }
+
+        /* CONTENT */
+        .content-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 25px;
+            flex: 1;
+        }
+
+        .content-wrap h1 {
+            font-size: 42px;
+            color: #e8e8d0;
+            margin-bottom: 10px;
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #8a9a5b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .content-wrap h2 {
+            font-size: 24px;
+            color: #8a9a5b;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .content-wrap p {
+            font-size: 16px;
+            color: #b0b098;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            font-weight: normal;
+        }
+
+        .content-wrap ul {
+            margin: 0 0 20px 25px;
+            list-style: disc;
+        }
+
+        .content-wrap ul li {
+            font-size: 16px;
+            color: #b0b098;
+            margin-bottom: 10px;
+            line-height: 1.7;
+            font-weight: normal;
+        }
+
+        .mission-box {
+            background: rgba(74, 93, 35, 0.15);
+            border-left: 3px solid #8a9a5b;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .mission-box p {
+            font-size: 17px;
+            font-style: italic;
+            color: #c4c4a0;
+            margin-bottom: 0;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 30px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #4a5d23;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .stat-card .num {
+            font-size: 36px;
+            font-weight: 800;
+            color: #8a9a5b;
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: #7a7a60;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 35px;
+            background: #4a5d23;
+            color: #e8e8d0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px solid #8a9a5b;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background: #5a6d33;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+            color: #7a7a60;
+            border-top: 1px solid #4a5d23;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .footer-links {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #8a9a5b;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: #e8e8d0;
+            text-decoration: underline;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav ul {
+                gap: 20px;
+            }
+            .content-wrap h1 {
+                font-size: 30px;
+            }
+            .content-wrap {
+                padding: 40px 20px;
+            }
+            .stats-row {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav aria-label="Main navigation">
+        <a href="index.html" class="logo">
+            <div class="logo-icon" aria-hidden="true">★</div>
+            <div class="logo-text">SSB<span>baba</span></div>
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tat.html">TAT</a></li>
+            <li><a href="wat.html">WAT</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content-wrap">
+        <h1>About SSBbaba</h1>
+        <div class="subtitle">Free SSB Psychology Test Practice</div>
+
+        <p>SSBbaba is a free online platform built for defence aspirants in India who are preparing for the Services Selection Board (SSB) interview. The SSB interview is a five-day evaluation process used by the Indian Armed Forces to select officers for the Army, Navy, and Air Force. One of the most critical parts of this process is the psychology test battery conducted on Day 2, which includes the Thematic Apperception Test (TAT) and the Word Association Test (WAT).</p>
+
+        <p>We noticed that while there are plenty of coaching institutes and books for SSB preparation, there are very few free online platforms that let you actually practice these tests with authentic timing. Most resources show you sample pictures or word lists, but they don't simulate the real test environment — the countdown, the pressure, the screen going dark, the next word flashing before you've finished writing. That gap is what SSBbaba fills.</p>
+
+        <div class="mission-box">
+            <p>Our mission is simple: give every SSB aspirant access to realistic psychology test practice, completely free, no strings attached.</p>
+        </div>
+
+        <h2>What We Offer</h2>
+        <p>Currently, SSBbaba provides practice modules for two of the five psychological tests:</p>
+        <ul>
+            <li><strong>TAT (Thematic Apperception Test):</strong> 100+ real-life images shown for 30 seconds each, with a 4-minute writing window after each picture. The test includes 11 pictures and 1 blank slide, exactly like the real SSB format.</li>
+            <li><strong>WAT (Word Association Test):</strong> 180+ words shown one by one, each for 15 seconds. You write the first sentence that comes to your mind, just like the real test where 60 words are shown with no breaks.</li>
+        </ul>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="num">100+</div>
+                <div class="label">TAT Pictures</div>
+            </div>
+            <div class="stat-card">
+                <div class="num">180+</div>
+                <div class="label">WAT Words</div>
+            </div>
+            <div class="stat-card">
+                <div class="num">₹0</div>
+                <div class="label">Cost</div>
+            </div>
+            <div class="stat-card">
+                <div class="num">No</div>
+                <div class="label">Login Needed</div>
+            </div>
+        </div>
+
+        <h2>Why We Built This</h2>
+        <p>The SSB psychology tests are designed to be conducted under strict time pressure. In TAT, you get only 30 seconds to view a picture and 4 minutes to write a complete story. In WAT, you get only 15 seconds per word — barely enough time to read the word, form a thought, and write it down. Many first-time candidates freeze up, not because they lack the ability, but because they have never practiced under these conditions.</p>
+
+        <p>By practicing with SSBbaba, you can:</p>
+        <ul>
+            <li>Get used to the timing and pace of the real test</li>
+            <li>Train your mind to think spontaneously instead of overthinking</li>
+            <li>Practice writing structured stories and sentences quickly</li>
+            <li>Build confidence before facing the actual SSB</li>
+            <li>Identify and correct negative thought patterns in your responses</li>
+        </ul>
+
+        <h2>Who Is This For?</h2>
+        <p>SSBbaba is for anyone preparing for the SSB interview, regardless of the entry type. This includes candidates appearing for:</p>
+        <ul>
+            <li>NDA (National Defence Academy)</li>
+            <li>CDS (Combined Defence Services)</li>
+            <li>AFCAT (Air Force Common Admission Test)</li>
+            <li>TES (Technical Entry Scheme)</li>
+            <li>SSC Tech (Short Service Commission — Technical)</li>
+            <li>NCC Special Entry</li>
+            <li>TGC (Technical Graduate Course)</li>
+            <li>JAG (Judge Advocate General)</li>
+            <li>Any other entry that requires clearing the SSB interview</li>
+        </ul>
+        <p>The psychology test battery is the same for all entries — the format, timing, and evaluation criteria do not change based on how you got your SSB call. So whether you are an NDA aspirant or a CDS candidate, the practice you get here applies equally.</p>
+
+        <h2>How To Use This Platform</h2>
+        <p>Using SSBbaba is straightforward. Go to the homepage, choose either TAT or WAT, read the instructions on the screen, and click Start. The test will begin with authentic timing — pictures will appear for 30 seconds (TAT) or words for 15 seconds (WAT), and the screen will go dark between slides, just like the real SSB. You should write your responses on a physical notebook or paper, exactly as you will in the actual test. The site does not collect or evaluate your answers — it is a simulation tool designed to help you practice the format and timing.</p>
+
+        <h2>Important Disclaimer</h2>
+        <p>SSBbaba is an independent platform and is not affiliated with, endorsed by, or connected to the Services Selection Board (SSB), the Indian Armed Forces, or the Defence Institute of Psychological Research (DIPR). The pictures and words used on this platform are not the actual stimuli used in real SSB tests — those are confidential. Our TAT images are carefully selected real-life photographs that resemble the style of scenes shown in the actual test, and our WAT word list is compiled from publicly available preparation resources. This platform is for practice and preparation purposes only.</p>
+
+        <a href="index.html" class="btn-back">Back to Home</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">Home</a> |
+            <a href="tat.html">TAT Practice</a> |
+            <a href="wat.html">WAT Practice</a> |
+            <a href="about.html">About</a>
+        </div>
+        <p>SSBbaba — Free SSB Psychology Test Practice Platform</p>
+        <p>For practice and preparation purposes only. Not affiliated with SSB or DIPR.</p>
+    </footer>
+
+</body>
+</html>
