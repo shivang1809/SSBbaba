@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>WAT</title>
+        <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+        
+        #content {
+            max-width: 65%;
+        }
+        
+        #bottom {
+            position: fixed;
+            bottom: 20px;
+            display: flex;
+            flex-direction: row;
+            width: 95%;
+            padding: 10px;
+            justify-content: space-between;
+        }
+        
+        h1 {
+            font-size: 70px;
+        }
+        
+        button {
+            padding: 7px 30px;
+            border-color: white;
+            color: white;
+            font-size: large;
+            font-weight: bold;
+            border-radius: 5px 20px;
+            background-color: cadetblue;
+        }
+        
+        p {
+            font-size: 20px;
+        }
+        
+        #main {
+            display: none;
+            color: white;
+            font-size: 500px;
+            margin-top: 200px;
+        }
+        #word{
+            font-size: 200px;
+        }
+
+        
+        @media screen and (max-width: 700px) {
+            #content {
+                max-width: 98%;
+            }
+            h1 {
+                font-size: 25px;
+            }
+            p {
+                font-size: 12px;
+            }
+            #word{
+            font-size: 50px;
+            }
+        }
+    </style>
+    </head>
+
+    <body>
+        <center>
+            <div id="content">
+
+                <h1>INSTRUCTION FOR WAT</h1><br>
+                <p>IN THIS TEST, YOU WILL BE SHOWN A SERIES OF 60 WORDS, ONE
+                    AFTER THE OTHER, ON THE SCREEN. EACH WORD WILL BE DISPLAYED
+                    FOR 15 SECONDS. WITHIN THOSE 15 SECONDS, YOU ARE REQUIRED TO
+                    WRITE THE FIRST SENTENCE OR THOUGHT THAT COMES TO YOUR MIND
+                    AFTER READING THE WORD.
+                </p>
+                <p>
+                    YOU HAVE TO WRITE YOUR ANSWERS ON PAGES 7, 8, AND 9 OF YOUR
+                    ANSWER SHEET. YOU MAY WRITE YOUR ANSWERS IN ENGLISH OR HINDI
+                    IN THE SPACE PROVIDED.
+                </p>
+                <p>
+                    AFTER EVERY 20 WORDS, A GAP OF 15 SECONDS WILL BE GIVEN TO
+                    YOU TO TURN OVER THE PAGE. DO NOT TURN OVER THE PAGE UNTIL
+                    YOU ARE TOLD TO DO SO.
+                </p><p>
+                    WRITE QUICKLY THE SENTENCE THAT COMES TO YOUR MIND FIRST.
+                    TRY TO ANSWER ALL THE WORDS IN THE GIVEN TIME. YOU MUST NOT
+                    BE IN POSSESSION OF ANY WATCH OR ANY OTHER ELECTRONIC
+                    GADGET.
+                </p><p>
+                    YOU ARE ADVISED NOT TO WRITE THE MEANING OF THE WORD OR
+                    DEFINE IT. WRITE A COMPLETE, MEANINGFUL SENTENCE THAT
+                    REFLECTS YOUR THOUGHT. THERE IS NO RIGHT OR WRONG ANSWER —
+                    YOUR RESPONSES ARE LIKELY TO DIFFER FROM PERSON TO PERSON.
+
+                </p>
+
+                <span style="padding: 20px;"></span>
+
+            </div>
+            <div id="bottom">
+                <audio src="Audio/wat-instructions.mp3" controls></audio>
+                <button onclick="start()">Next</button>
+            </div>
+
+            <div id="main">
+                <h1 id="word"></h1>
+            </div>
+
+            <div id="end" style="display: none;">
+                <h1>Test Is Over</h1>
+
+            </div>
+        </center>
+
+        <audio id="audioPlayer" src="Audio/playSound.mp3"></audio>
+    </body>
+    <script>
+    var words = ['Easy', 'Ahead', 'Sacrifice', 'Happy', 'Discussion', 'Satisfaction', 'Encourage', 'System', 'Quick', 'Comfort', 'Judge', 'Women', 'Desire', 'Bold', 'Brave', 'Defeat', 'Danger', 'Craze', 'Risk', 'Peace', 'Character', 'Unity', 'Cooperation', 'Worry', 'Pursue', 'War', 'Plan', 'Organization', 'Government', 'Foreign', 'Specific', 'Law', 'Leader', 'Friends', 'Time', 'Understanding', 'Utilize', 'Honor', 'Method', 'Systematic', 'Carefully', 'Easy', 'System', 'Clear', 'Rest', 'Problem', 'Differ', 'Failure', 'Atom', 'Time', 'Habit', 'Junior', 'Beauty', 'Proof', 'Discipline', 'Challenge', 'Love', 'Step', 'Difficult', 'Duty', 'Idea', 'Books', 'Future', 'Music', 'Property', 'Error', 'Work', 'Justice', 'Charity', 'History', 'Kindness', 'Self Control', 'Faith', 'Life', 'Word', 'Happiness', 'Educate', 'Soul', 'Business', 'Medicine', 'Exercise', 'Poetry', 'Intelligence', 'Old', 'Patriotism', 'Criticism', 'Fear', 'Past', 'Tear', 'Friendship', 'World', 'Chance', 'Mother', 'Heart', 'Power', 'Family', 'Wealth','Philosophy', 'Greatness', 'Honor', 'Women', 'Law', 'Persuade', 'Religion', 'Policy', 'Truth', 'Compromise', 'Quick', 'Climb','Understanding', 'Law', 'Persuade', 'Defeat', 'Method', 'Carelessness', 'Hope', 'Efficiency', 'Danger', 'Complete', 'Competition', 'Judge', 'Time', 'Character', 'Worry', 'Unit', 'Spirit', 'Attack', 'Curiosity', 'Lonely', 'Guide', 'Confusion', 'Merit', 'Admire', 'Aggressive', 'Think', 'Aggressive', 'Think', 'Criticism', 'Watch', 'Strict', 'Blind', 'Cry', 'Exercise', 'Precaution', 'Depression', 'Pity', 'Score', 'Hungry','Empty','Tired','Team', 'Weapon', 'House', 'Strong', 'Imagination', 'Possible', 'Record', 'Hard Work', 'Success', 'Life', 'Blood', 'Solder', 'Face', 'Play Ground', 'Snake', 'Luck', 'Trust', 'Won', 'Health', 'Worry', 'Company', 'Father', 'Discipline', 'Fault', 'Attemp', 'System', 'Victory', 'Impossible', 'Sister', 'Challenge', 'Knowledge'];
+
+    function pickNumbers(min, max, count) {
+        const pool = [];
+        for (let i = min; i <= max; i++) pool.push(i);
+
+        // Fisher–Yates shuffle
+        for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        return pool.slice(0, count).sort((a, b) => a - b);
+    }
+
+    var picked = pickNumbers(0, 179, 60);
+
+    var pickedWords = [];
+    i = 0;
+    
+    while (i <= 59){
+        pickedWords.push(words[picked[i]]);
+        i++;
+    }
+
+    console.log(pickedWords);
+    
+    // e.g. [3, 17, 22, 41, 55, 63, 71, 80, 89, 97, 101]
+</script>
+    <script>
+    const wordElement = document.getElementById("word");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+
+    function wordChange(word) {
+        wordElement.innerText = word;
+        audioPlayer.play();
+    }
+
+    function start() {
+        alert("Ladies and Gentlemen, Your time starts now.");
+
+        document.getElementById("content").style.display = "none";
+        document.getElementById("bottom").style.display = "none";
+        document.getElementById("main").style.display = "block";
+        document.body.style.backgroundColor = "black";
+
+
+        let i = 1;
+        //first image
+        wordChange(pickedWords[0]);
+
+
+        const interval = setInterval(() => {
+            wordChange(pickedWords[i]);
+            console.log(i);
+            i++;
+            if (i >= 60) {
+                document.body.style.backgroundColor = "white";
+                document.getElementById('end').style.display = "block";
+                document.getElementById("main").style.display = "none";
+
+                clearInterval(interval);
+
+            }
+        }, 15000);
+
+
+    }
+</script>
+
+</html>
