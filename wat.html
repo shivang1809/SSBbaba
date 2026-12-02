@@ -64,6 +64,15 @@
             font-size: 200px;
         }
 
+        #listedWords{
+            padding: 15px;
+            background: linear-gradient(45deg, #3ca983, #495f57, #33626e);
+            width: 75%;
+            color: rgb(243 232 232);
+            border-radius: 5px;
+            box-shadow: 0px 1px 5px 0px black;
+        }
+
         
         @media screen and (max-width: 700px) {
             #content {
@@ -133,6 +142,13 @@
 
             <div id="end" style="display: none;">
                 <h1>Test Is Over</h1>
+                
+                <div id="listedWords">
+                    <h2 style="margin-bottom: 0; text-shadow: 1px 1px 4px black;">Words you just answered</h2>
+                    <span style="height: 8px; width: 100px; background-color: rgb(255, 255, 255); display: block; border-radius: 10px;margin: 10px;"></span>
+                    <div id="listOfWords"></div>
+                </div>
+
 
             </div>
         </center>
@@ -167,6 +183,7 @@
     }
 
     console.log(pickedWords);
+    document.getElementById("listOfWords").textContent = pickedWords.join(", ");
     
     // e.g. [3, 17, 22, 41, 55, 63, 71, 80, 89, 97, 101]
 </script>
