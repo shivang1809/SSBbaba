@@ -164,7 +164,7 @@
                 const img = new Image();
                 img.onload = () => { preloadedImages[num] = img; resolve(); };
                 img.onerror = () => { resolve(); };   // resolve anyway, retry later
-                img.src = "images/TAT/" + num + ".png";
+                img.src = "images/TATimages/" + num + ".webp";
             });
         }
 
