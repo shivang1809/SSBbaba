@@ -202,7 +202,7 @@
                 imgElement.src = preloadedImages[filename].src;
             } else {
                 // Not loaded yet — set src directly and retry in background
-                imgElement.src = "images/TAT/" + filename + ".png";
+                imgElement.src = "images/TATimages/" + filename + ".webp";
                 (async () => {
                     while (!preloadedImages[filename]) {
                         delete preloadedImages[filename];
