@@ -188,8 +188,7 @@
         preloadAll();
 
 
-    </script>
-    <script>
+    
         const imgElement = document.getElementById("myImg");
         const audioPlayer = document.getElementById("audioPlayer");
 
@@ -222,6 +221,20 @@
             }, 30000);
         }
 
+        let wakeLock = null;
+
+        async function keepAwake() {
+          try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => {
+              console.log('Wake lock released');
+            });
+          } catch (err) {
+            console.warn(`${err.name}: ${err.message}`);
+          }
+        }
+
+
         function start(){
             alert("Ladies and Gentlemen, picture will be shown to you, and screen will get black for 4 minutes. You have to write a story during that time.")
 
@@ -229,6 +242,8 @@
             document.getElementById("bottom").style.display = "none";
             document.getElementById("img").style.display = "block";
             document.body.style.backgroundColor = "black";
+
+            keepAwake();
             
             
             let i = 1;
