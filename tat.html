@@ -154,7 +154,7 @@
 
         var picked = pickNumbers(1, 104, 11);
         picked.push("00");  
-        console.log(picked);
+        //console.log(picked);
         // e.g. [3, 17, 22, 41, 55, 63, 71, 80, 89, 97, 101]
         var preloadedImages = {};
 
@@ -227,7 +227,7 @@
           try {
             wakeLock = await navigator.wakeLock.request('screen');
             wakeLock.addEventListener('release', () => {
-              console.log('Wake lock released');
+              //console.log('Wake lock released');
             });
           } catch (err) {
             console.warn(`${err.name}: ${err.message}`);
@@ -253,7 +253,7 @@
             
             const interval = setInterval(() => {
               imgChange(picked[i]);
-              console.log(i);
+              //console.log(i);
               i++;
               if (i >= 12) {
                 document.body.style.backgroundColor = "white";
