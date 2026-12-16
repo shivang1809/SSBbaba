@@ -196,6 +196,20 @@
         wordElement.innerText = word;
         audioPlayer.play();
     }
+        
+//To keep the screen awake during the test is running
+         let wakeLock = null;
+
+        async function keepAwake() {
+          try {
+            wakeLock = await navigator.wakeLock.request('screen');
+            wakeLock.addEventListener('release', () => {
+              console.log('Wake lock released');
+            });
+          } catch (err) {
+            console.warn(`${err.name}: ${err.message}`);
+          }
+        }
 
     function start() {
         alert("Ladies and Gentlemen, Your time starts now.");
@@ -205,6 +219,7 @@
         document.getElementById("main").style.display = "block";
         document.body.style.backgroundColor = "black";
 
+        keepAwake()
 
         let i = 1;
         //first image
