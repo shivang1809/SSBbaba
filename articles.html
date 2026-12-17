@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Favicons -->
+    <link rel="icon" href="images/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCWT44MKRR"></script>
     <script>
@@ -33,180 +40,13 @@
     <meta name="twitter:title" content="SSB Psychology Articles & Guides">
     <meta name="twitter:description" content="Free SSB psychology guides and articles for TAT, WAT and psychology test day.">
 
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        @font-face {
-            font-family: 'Rajdhani';
-            src: url('https://fonts.gstatic.com/s/rajdhani/v15/LDIxapCSOBg7S-QT7p4HM-pCWA.woff2') format('woff2');
-            font-weight: 700;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background:
-                linear-gradient(135deg, rgba(20, 30, 15, 0.92) 0%, rgba(30, 45, 20, 0.88) 100%),
-                url('https://images.unsplash.com/photo-1542621334-a254cf47733d?w=1920&q=80') center/cover fixed no-repeat;
-            min-height: 100vh;
-            color: #e8e8d0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px 50px;
-            background: rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(8px);
-            border-bottom: 2px solid #4a5d23;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-
-        .logo-icon {
-            width: 44px; height: 44px; background: #4a5d23;
-            border: 2px solid #8a9a5b; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 22px; color: #e8e8d0; font-weight: bold;
-        }
-
-        .logo-text {
-            font-size: 26px; font-weight: 700; color: #e8e8d0;
-            letter-spacing: 2px; font-family: 'Rajdhani', 'Segoe UI', sans-serif;
-        }
-
-        .logo-text span { color: #8a9a5b; }
-
-        nav ul { display: flex; gap: 35px; list-style: none; }
-
-        nav ul li a {
-            color: #c4c4a0; text-decoration: none; font-size: 14px;
-            font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-            transition: color 0.2s;
-        }
-
-        nav ul li a:hover { color: #e8e8d0; border-bottom: 1px solid #8a9a5b; padding-bottom: 3px; }
-
-        .content-wrap { max-width: 900px; margin: 0 auto; padding: 60px 25px; flex: 1; }
-
-        .content-wrap h1 {
-            font-size: 42px; color: #e8e8d0; margin-bottom: 12px;
-            font-family: 'Rajdhani', 'Segoe UI', sans-serif; letter-spacing: 1px;
-        }
-
-        .subtitle {
-            font-size: 15px; color: #8a9a5b; text-transform: uppercase;
-            letter-spacing: 2px; margin-bottom: 20px;
-        }
-
-        .intro {
-            font-size: 16px; color: #b0b098; line-height: 1.8;
-            margin-bottom: 45px; max-width: 720px; font-weight: normal;
-        }
-
-        .article-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .article-card {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid #4a5d23;
-            border-radius: 10px;
-            padding: 30px 28px;
-            text-decoration: none;
-            display: block;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .article-card::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, #4a5d23, #8a9a5b, #4a5d23);
-        }
-
-        .article-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 35px rgba(0,0,0,0.5);
-            border-color: #8a9a5b;
-        }
-
-        .article-card .tag {
-            font-size: 11px; color: #8a9a5b; text-transform: uppercase;
-            letter-spacing: 2px; margin-bottom: 12px; display: block;
-        }
-
-        .article-card h2 {
-            font-size: 21px; color: #e8e8d0; margin-bottom: 12px;
-            font-family: 'Rajdhani', 'Segoe UI', sans-serif; letter-spacing: 0.5px;
-            line-height: 1.3;
-        }
-
-        .article-card p {
-            font-size: 14px; color: #b0b098; line-height: 1.6;
-            margin-bottom: 18px; font-weight: normal;
-        }
-
-        .article-card .read {
-            font-size: 13px; color: #8a9a5b; font-weight: 600;
-            letter-spacing: 1px; text-transform: uppercase;
-        }
-
-        .ad-space {
-            width: 100%; max-width: 728px; margin: 0 auto; min-height: 90px;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(0, 0, 0, 0.3); border: 1px dashed #4a5d23;
-            border-radius: 6px; padding: 10px; box-sizing: border-box;
-        }
-        .ad-space.ad-footer { max-width: 728px; min-height: 90px; margin: 40px auto 10px; }
-        .ad-label {
-            color: #5a5a45; font-size: 10px; text-transform: uppercase;
-            letter-spacing: 2px; text-align: center; opacity: 0.6;
-        }
-
-        .cta-box {
-            background: rgba(74, 93, 35, 0.2); border: 1px solid #8a9a5b;
-            border-radius: 8px; padding: 30px; margin: 45px 0 0; text-align: center;
-        }
-        .cta-box p { margin-bottom: 18px; font-size: 16px; color: #b0b098; }
-        .btn {
-            display: inline-block; padding: 13px 38px; background: #4a5d23;
-            color: #e8e8d0; text-decoration: none; font-size: 14px; font-weight: 700;
-            letter-spacing: 1px; text-transform: uppercase; border-radius: 4px;
-            border: 1px solid #8a9a5b; transition: background 0.2s;
-        }
-        .btn:hover { background: #5a6d33; }
-
-        footer {
-            text-align: center; padding: 25px; font-size: 13px; color: #7a7a60;
-            border-top: 1px solid #4a5d23; background: rgba(0,0,0,0.3);
-        }
-        .footer-links { margin-bottom: 12px; }
-        .footer-links a { color: #8a9a5b; text-decoration: none; font-size: 13px; }
-        .footer-links a:hover { color: #e8e8d0; text-decoration: underline; }
-        footer p { margin-bottom: 5px; font-weight: normal; }
-
-        @media screen and (max-width: 768px) {
-            nav { padding: 15px 20px; flex-direction: column; gap: 12px; }
-            nav ul { gap: 18px; }
-            .content-wrap h1 { font-size: 30px; }
-            .content-wrap { padding: 40px 20px; }
-        }
-    </style>
+        <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <nav aria-label="Main navigation">
         <a href="index.html" class="logo">
-            <div class="logo-icon" aria-hidden="true">★</div>
+            <img src="images/logo.png" alt="SSBbaba" class="logo-img">
             <div class="logo-text">SSB<span>baba</span></div>
         </a>
         <ul>
@@ -214,6 +54,7 @@
             <li><a href="tat.html">TAT</a></li>
             <li><a href="wat.html">WAT</a></li>
             <li><a href="articles.html">Articles</a></li>
+            <li><a href="about.html">About</a></li>
         </ul>
     </nav>
 
@@ -224,84 +65,84 @@
 
         <div class="article-grid">
 
-            <a href="guide-tat-story-writing.html" class="article-card">
+            <a href="articles/guide-tat-story-writing.html" class="article-card">
                 <span class="tag">TAT Guide</span>
                 <h2>How to Write a Good TAT Story in SSB</h2>
                 <p>Understand the format, the hero character, the three-part structure, and the mistakes that sink otherwise capable candidates — with worked examples.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-wat-tips.html" class="article-card">
+            <a href="articles/guide-wat-tips.html" class="article-card">
                 <span class="tag">WAT Guide</span>
                 <h2>WAT Tips: Common Mistakes to Avoid</h2>
                 <p>The seven most common WAT mistakes, how to handle negative words constructively, and the rules for writing fast, natural sentences in 15 seconds.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-ssb-psychology-day.html" class="article-card">
+            <a href="articles/guide-ssb-psychology-day.html" class="article-card">
                 <span class="tag">Test Day</span>
                 <h2>SSB Psychology Test Day: How to Stay Calm</h2>
                 <p>What to expect across the TAT, WAT, SRT and SD, how to manage nerves, what to carry, and the mindset that performs well under pressure.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-ssb-travel-allowance.html" class="article-card">
+            <a href="articles/guide-ssb-travel-allowance.html" class="article-card">
                 <span class="tag">Travel Allowance</span>
                 <h2>SSB Travel Allowance (TA): Rules &amp; How to Claim</h2>
                 <p>Who is eligible for SSB travel allowance, how much you get, which documents to carry, and how the reimbursement claim actually works at the centre.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-srt.html" class="article-card">
+            <a href="articles/guide-srt.html" class="article-card">
                 <span class="tag">SRT Guide</span>
                 <h2>Situation Reaction Test (SRT): Format, Tips and Examples</h2>
                 <p>How the SRT works, what the assessors read into your reactions, worked examples, and the mistakes that cost candidates marks.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-self-description.html" class="article-card">
+            <a href="articles/guide-self-description.html" class="article-card">
                 <span class="tag">Self Description</span>
                 <h2>Self Description (SD): What to Write in All 5 Paragraphs</h2>
                 <p>The five SD prompts explained, what the assessors look for, how to write each paragraph, and the mistakes to avoid.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-ppdt.html" class="article-card">
+            <a href="articles/guide-ppdt.html" class="article-card">
                 <span class="tag">Day 1 Screening</span>
                 <h2>PPDT: Picture Perception and Discussion Test Guide</h2>
                 <p>How the hazy picture works, how to write the story, how the narration works, and how to handle the group discussion.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-group-discussion.html" class="article-card">
+            <a href="articles/guide-group-discussion.html" class="article-card">
                 <span class="tag">Group Tasks</span>
                 <h2>Group Discussion in SSB: How to Contribute Well</h2>
                 <p>What assessors look for, how to enter the discussion, how to disagree politely, and the two opposite failures to avoid.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-personal-interview.html" class="article-card">
+            <a href="articles/guide-personal-interview.html" class="article-card">
                 <span class="tag">Interview</span>
                 <h2>SSB Personal Interview: How to Prepare</h2>
                 <p>How the PIQ form drives the interview, what is usually asked, how to handle stress questions, and how to prepare honestly.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-olqs.html" class="article-card">
+            <a href="articles/guide-olqs.html" class="article-card">
                 <span class="tag">Assessment</span>
                 <h2>The 15 Officer Like Qualities (OLQs) Explained</h2>
                 <p>All fifteen OLQs grouped into their four factors, what each one means, and where each shows up across the tests.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-document-checklist.html" class="article-card">
+            <a href="articles/guide-document-checklist.html" class="article-card">
                 <span class="tag">Preparation</span>
                 <h2>SSB Document Checklist: Everything You Must Carry</h2>
                 <p>A consolidated list of documents, photographs, clothing and essentials, plus the mistakes that get candidates turned away.</p>
                 <span class="read">Read Guide &rarr;</span>
             </a>
 
-            <a href="guide-ssb-medical.html" class="article-card">
+            <a href="articles/guide-ssb-medical.html" class="article-card">
                 <span class="tag">Medical</span>
                 <h2>SSB Medical Examination: What to Expect</h2>
                 <p>What the medical checks, the issues that most often cause trouble, how to prepare early, and how appeals work.</p>
