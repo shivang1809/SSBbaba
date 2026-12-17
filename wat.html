@@ -72,6 +72,35 @@
             border-radius: 5px;
             box-shadow: 0px 1px 5px 0px black;
         }
+        .recommendation {
+            width: 75%;
+            display: flex;
+            flex-direction: row;
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #336e47;
+            color: #b9b5b5;
+            font-weight: normal;
+            border-radius: 5px;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 65%;
+            box-shadow: 0 0 0 0;
+        }
+        .suggestions{
+            background-color: #4a5d23;
+            padding: 5px; 
+            max-width: 65%;  
+            text-align: left; 
+            color: #8a9a5b;
+            font-weight: normal;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+        .suggestions a{
+            text-decoration: none;
+            color: #8a9a5b;
+        }
 
         
         @media screen and (max-width: 700px) {
@@ -148,6 +177,22 @@
                     <span style="height: 8px; width: 100px; background-color: rgb(255, 255, 255); display: block; border-radius: 10px;margin: 10px;"></span>
                     <div id="listOfWords"></div>
                 </div>
+
+                <div class="recommendation">
+                <span style="text-align: left; margin: 25px;">
+                    WAT done in record time. Now let's see what you do with a picture and no words given to you. <span
+                        style="color: #ffffff; font-size:xx-large; font-weight: bold;">TAT?</span>
+                </span>
+                <a href="tat.html"><button style="border-radius: 5px; font-size: larger; font-weight: bolder; margin-left: 25px; height: fit-content; padding: 10px; background-color: #4a5d23; border: 2px solid #8a9a5b; color: #e8e8d0; cursor: pointer;">Open TAT</button></a>
+            </div>
+
+            <div class="suggestions">
+                <ul>
+                    <li><a href="guide-wat-tips.html">WAT Tips: Common Mistakes to Avoid</a></li>
+                    <li><a href="guide-olqs.html">The 15 Officer Like Qualities (OLQs) Explained</a></li>
+                    <li><a href="guide-personal-interview.html">SSB Personal Interview: How to Prepare</a></li>
+                </ul>
+            </div>
 
 
             </div>
