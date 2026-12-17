@@ -53,6 +53,36 @@
             width: 550px;
             margin-top: 100px;
         }
+
+        .recommendation {
+            width: 65%;
+            display: flex;
+            flex-direction: row;
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #336e47;
+            color: #b9b5b5;
+            font-weight: normal;
+            border-radius: 5px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 0 0 0;
+        }
+        .suggestions{
+            background-color: #4a5d23;
+            padding: 5px; 
+            width: 65%;  
+            text-align: left; 
+            color: #8a9a5b;
+            font-weight: normal;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+        .suggestions a{
+            text-decoration: none;
+            color: #8a9a5b;
+        }
+            
         @media screen and (max-width: 700px) {
             #content{
                 max-width: 98%;
@@ -130,7 +160,20 @@
             <div id="end" style="display: none;">
                     <h1>Test Is Over</h1>
 
-                    
+                    <div class="recommendation">
+                <span style="text-align: left; margin: 25px;">
+                    Good TAT. Now strip the story away — <span style="color: #ffffff; font-size:xx-large; font-weight: bold;">WAT</span> gives you one word and 15 seconds. It's the same personality, just tested with no time to plan. Try it?
+                </span>
+                <a href="wat.html"><button style="border-radius: 5px; font-size: larger; font-weight: bolder; margin-left: 25px; height: fit-content; padding: 10px; background-color: #4a5d23; border: 2px solid #8a9a5b; color: #e8e8d0; cursor: pointer;">Open WAT</button></a>
+            </div>
+
+            <div class="suggestions">
+                <ul>
+                    <li><a href="guide-tat-story-writing.html">How to Write a Good TAT Story in SSB</a></li>
+                    <li><a href="guide-ssb-psychology-day.html">SSB Psychology Test Day: How to Stay Calm</a></li>
+                    <li><a href="guide-ssb-travel-allowance.html">SSB Travel Allowance (TA): Rules & How to Claim</a></li>
+                </ul>
+            </div>
             </div>
 
 
