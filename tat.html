@@ -103,7 +103,7 @@
         }
         #img{
             display: none;
-            height: 80vh;
+            height: 90vh;
         }
         #myImg{
             height: 550px;
@@ -345,6 +345,9 @@
         function start(){
             alert("Ladies and Gentlemen, picture will be shown to you, and screen will get black for 4 minutes. You have to write a story during that time.")
 
+            keepAwake();
+            fullScreen();
+
             document.getElementById("content").style.display = "none";
             document.getElementById("bottom").style.display = "none";
             document.getElementById("img").style.display = "flex";
@@ -352,8 +355,7 @@
             document.getElementById("img").style.justifyContent = "center";
             document.body.style.backgroundColor = "black";
 
-            keepAwake();
-            fullScreen();
+            
             
             
             let i = 1;
