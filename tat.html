@@ -335,6 +335,7 @@
         async function fullScreen() {
         if (!document.fullscreenElement) {
             await document.documentElement.requestFullscreen();
+            await screen.orientation.lock("landscape"); // or "portrait"
         } else {
             await document.exitFullscreen();
         }
