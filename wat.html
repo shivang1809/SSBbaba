@@ -309,6 +309,14 @@
           }
         }
 
+    async function fullScreen() {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    }
+
     function start() {
 
         document.getElementById("content").style.display = "none";
@@ -316,7 +324,8 @@
         document.getElementById("main").style.display = "block";
         document.body.style.backgroundColor = "black";
 
-        keepAwake()
+        keepAwake();
+        fullScreen();
 
         let i = 1;
         //first image
