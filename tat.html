@@ -104,10 +104,9 @@
         #img{
             display: none;
             height: 90vh;
-            align-item: center;
         }
         #myImg{
-            width: 550px;
+            height: 550px;
         }
 
         .recommendation {
@@ -150,7 +149,7 @@
                 font-size: 12px;
             }
             #myImg{
-                width: 98%;
+                height: 98%;
             }
         }
     </style>
@@ -348,7 +347,9 @@
 
             document.getElementById("content").style.display = "none";
             document.getElementById("bottom").style.display = "none";
-            document.getElementById("img").style.display = "block";
+            document.getElementById("img").style.display = "flex";
+            document.getElementById("img").style.alignItems = "center";
+            document.getElementById("img").style.justifyContent = "center";
             document.body.style.backgroundColor = "black";
 
             keepAwake();
