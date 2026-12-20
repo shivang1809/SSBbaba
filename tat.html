@@ -332,6 +332,14 @@
           }
         }
 
+        async function fullScreen() {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+       }
+
 
         function start(){
             alert("Ladies and Gentlemen, picture will be shown to you, and screen will get black for 4 minutes. You have to write a story during that time.")
@@ -342,6 +350,7 @@
             document.body.style.backgroundColor = "black";
 
             keepAwake();
+            fullScreen();
             
             
             let i = 1;
