@@ -112,8 +112,7 @@
         #main {
             display: none;
             color: white;
-            font-size: 500px;
-            margin-top: 200px;
+            height:90vh;
         }
         #word{
             font-size: 200px;
@@ -322,7 +321,9 @@
 
         document.getElementById("content").style.display = "none";
         document.getElementById("bottom").style.display = "none";
-        document.getElementById("main").style.display = "block";
+        document.getElementById("main").style.display = "flex";
+        document.getElementById("main").style.alignItems = "center";
+        document.getElementById("main").style.justifyContent = "center";
         document.body.style.backgroundColor = "black";
 
         keepAwake();
